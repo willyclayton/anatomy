@@ -7,8 +7,8 @@ import { MeshoptSimplifier } from 'meshoptimizer';
 
 await MeshoptSimplifier.ready;
 
-const SRC = '../data/za/Resources/Models/FBX/';
-const OUT = '../work/';
+const SRC = '../build/za/Resources/Models/FBX/';
+const OUT = '../build/work/';
 fs.mkdirSync(OUT, { recursive: true });
 
 const YMIN = 133.6, XMAX = 15.5;

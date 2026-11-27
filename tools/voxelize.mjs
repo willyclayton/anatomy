@@ -2,8 +2,8 @@
 import fs from 'fs';
 import zlib from 'zlib';
 
-const W = '../work/';
-const OUT = process.argv[2] || '../out/';
+const W = '../build/work/';
+const OUT = process.argv[2] || '../build/out/';
 const meta = JSON.parse(fs.readFileSync(OUT + 'structures.json'));
 const gidx = JSON.parse(fs.readFileSync(W + 'geom.json'));
 const gbin = fs.readFileSync(W + 'geom.bin');

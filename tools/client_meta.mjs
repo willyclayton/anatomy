@@ -1,7 +1,7 @@
 // Write compact client metadata + copy data into the repo.
 import fs from 'fs';
-const OUT = '../out/';
-const DEST = process.argv[2];
+const OUT = '../build/out/';
+const DEST = process.argv[2] || '../data/';
 const meta = JSON.parse(fs.readFileSync(OUT + 'structures.json'));
 const desc = JSON.parse(fs.readFileSync(OUT + 'descriptions.json'));
 const groups = []; const gIndex = new Map();

@@ -9,9 +9,11 @@ function textWidth(t, size) {
 
 export function layoutLabels(items, W, H, opts = {}) {
   const gap = opts.gap || 17, margin = opts.margin || 10, top = opts.top || 14, bottom = opts.bottom || 40;
-  const size = W < 600 ? 11 : 12.5;
+  const narrow = W < 600;
+  const size = narrow ? 11 : 12.5;
   const cap = Math.max(1, Math.floor((H - top - bottom) / gap));
-  const chosen = items.slice(0, Math.min(opts.max || 24, cap * 2));
+  const chosen = items.slice(0, Math.min(narrow ? Math.min(12, opts.max || 12) : (opts.max || 24), cap * 2))
+    .map(it => narrow && it.text.length > 22 ? { ...it, text: it.text.slice(0, 21).trimEnd() + '…' } : it);
   if (!chosen.length) return [];
   // subject extent
   let minX = Infinity, maxX = -Infinity;

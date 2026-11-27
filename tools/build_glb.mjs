@@ -6,8 +6,8 @@ import { quantize, reorder } from '@gltf-transform/functions';
 import { MeshoptEncoder } from 'meshoptimizer';
 
 await MeshoptEncoder.ready;
-const W = '../work/';
-const OUT = process.argv[2] || '../out/';
+const W = '../build/work/';
+const OUT = process.argv[2] || '../build/out/';
 fs.mkdirSync(OUT, { recursive: true });
 const index = JSON.parse(fs.readFileSync(W + 'cache.json'));
 const bin = fs.readFileSync(W + 'cache.bin');

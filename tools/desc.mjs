@@ -1,5 +1,5 @@
 import fs from 'fs';
-const dir = '../data/za/Resources/Descriptions/OriginalDescriptions/';
+const dir = '../build/za/Resources/Descriptions/OriginalDescriptions/';
 const out = {};
 for (const f of fs.readdirSync(dir)) {
   let t = fs.readFileSync(dir + f, 'utf8').replace(/\r/g, '');
@@ -25,5 +25,5 @@ for (const f of fs.readdirSync(dir)) {
   while (paras.length && paras[paras.length - 1].startsWith('## ')) paras.pop();
   if (paras.length) out[name.toLowerCase()] = paras.join('\n');
 }
-fs.writeFileSync('../out/descriptions.json', JSON.stringify(out));
-console.log(Object.keys(out).length, fs.statSync('../out/descriptions.json').size);
+fs.writeFileSync('../build/out/descriptions.json', JSON.stringify(out));
+console.log(Object.keys(out).length, fs.statSync('../build/out/descriptions.json').size);
