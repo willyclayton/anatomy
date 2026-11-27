@@ -22,6 +22,8 @@ export const LAYERS = [
   { id: 'spinalcord', name: 'Spinal cord', color: '#efe6d6' },
 ];
 export const LAYER = Object.fromEntries(LAYERS.map(l => [l.id, l]));
+// Data locations. A host that cannot serve binary files can point these at base64 text copies.
+const DATA = Object.assign({ mesh: 'data/headneck.bin', volume: 'data/volume.bin' }, globalThis.HNA_DATA || {});
 
 let metaPromise = null;
 export function loadMeta() {
@@ -56,6 +58,7 @@ async function fetchBytes(url, onProgress) {
   } else {
     buf = new Uint8Array(await res.arrayBuffer());
   }
+  if (/\.txt$/.test(url)) buf = fromBase64(new TextDecoder().decode(buf).trim());
   // gzip magic: decompress in the browser (no WASM needed)
   if (buf[0] === 0x1f && buf[1] === 0x8b) {
     const ds = new DecompressionStream('gzip');
@@ -65,9 +68,16 @@ async function fetchBytes(url, onProgress) {
   return buf;
 }
 
+function fromBase64(str) {
+  if (Uint8Array.fromBase64) return Uint8Array.fromBase64(str);
+  const bin = atob(str), out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
 // Mesh pack: see tools/build_bin.mjs for the format.
 export async function loadMeshes(onProgress) {
-  const bytes = await fetchBytes('data/headneck.bin', onProgress);
+  const bytes = await fetchBytes(DATA.mesh, onProgress);
   const ab = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
   const u32 = new Uint32Array(ab, 0, 2);
   if (u32[0] !== 0x31414e48) throw new Error('Unexpected mesh pack format');
@@ -105,7 +115,7 @@ export async function loadMeshes(onProgress) {
 export async function loadVolume(onProgress) {
   const [info, bytes] = await Promise.all([
     fetch('data/volume.json').then(r => r.json()),
-    fetchBytes('data/volume.bin', onProgress),
+    fetchBytes(DATA.volume, onProgress),
   ]);
   const data = new Uint16Array(bytes.buffer, bytes.byteOffset, bytes.byteLength / 2);
   return { ...info, data };

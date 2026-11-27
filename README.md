@@ -47,6 +47,8 @@ node desc.mjs                                   # descriptions
 node client_meta.mjs                            # write ../data/
 ```
 
+`node tools/build_artifact.mjs` bundles the page, CSS and modules into one HTML body (written to `build/artifact/`) with base64 text copies of the two binary files, for hosts that only serve text and image types.
+
 How the volume is made: closed meshes are filled by a three-axis ray-parity vote, open sheets (fasciae, falx, tentorium) are rasterised as membranes, smaller structures overwrite larger ones, and the body interior comes from a skin-enclosure test. Unlabeled space is then classified as fat, cerebrospinal fluid (intracranial or bounded by brain), air (convex hull of the airway mucosa), maxillary sinus (the hollowed body of the solid maxilla), vessel lumen or vitreous.
 
 ## Accuracy notes
