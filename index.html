@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Head and Neck Atlas</title>
-<meta name="description" content="Interactive, fully labeled atlas of head and neck anatomy: real 3D dissection, MRI-style sections, skin and scalp layers, teeth and arterial branches.">
+<meta name="description" content="Interactive, fully labeled 3D atlas of head and neck anatomy: dissection, MRI sections, skin and scalp layers, teeth and branching vessels and nerves.">
+<meta name="theme-color" content="#0b1015">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
@@ -18,209 +19,115 @@
 </head>
 <body>
 <!--APP-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-anatomy" viewBox="0 0 24 24"><path d="M12 2.5c-4.4 0-7.4 3.2-7.4 7.5 0 2.3.9 3.9 2.1 5.1v3.2c0 1.2.9 2.1 2.1 2.1h1.1v-2.2h2.3v2.2h1c2.7 0 4-1.7 4-3.7v-.9l1.6-.4c.6-.1.8-.8.4-1.2l-1.4-1.9c.2-.7.4-1.5.4-2.3C18.2 5.7 16.3 2.5 12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mri" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 14.5c0-3.5 1.8-6 4.3-6s4 2 4 4.6c0 2-1.1 3.4-2.6 3.4H8.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3.5 12h17" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1.5 2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5 21 8l-9 4.5L3 8l9-4.5Z M3 12l9 4.5 9-4.5 M3 16l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-teeth" viewBox="0 0 24 24"><path d="M7.2 3.8c-2.2 0-3.7 1.8-3.4 4.3.3 2.3 1.4 3.4 1.8 6 .5 3.4 1 6.2 2.5 6.2 1.6 0 1.6-4.6 3.9-4.6s2.3 4.6 3.9 4.6c1.5 0 2-2.8 2.5-6.2.4-2.6 1.5-3.7 1.8-6 .3-2.5-1.2-4.3-3.4-4.3-1.9 0-2.7 1.2-4.8 1.2S9.1 3.8 7.2 3.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-branches" viewBox="0 0 24 24"><path d="M12 21v-8m0 0c0-3-3.5-3.5-5.5-6M12 13c0-3 3.5-3.5 5.5-6M6.5 7c-1-1.3-1.4-2.4-1.5-3.5M6.5 7C5.2 6.5 4 6.6 3 7M17.5 7c1-1.3 1.4-2.4 1.5-3.5M17.5 7c1.3-.5 2.5-.4 3.5 0M12 9V3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
 <header class="topbar">
   <div class="brand">
-    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c-6.2 0-10.5 4.6-10.5 10.6 0 3.3 1.3 5.6 3 7.2v4.4c0 1.6 1.3 2.8 2.8 2.8h1.6v-3h3.2v3h1.4c3.7 0 5.6-2.4 5.6-5.2v-1.3l2.2-.5c.8-.2 1.1-1.1.6-1.7l-2-2.6c.3-1 .5-2.1.5-3.2C26.4 7.6 22.2 3 16 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 12.5c1.4-2.6 4.6-3.8 7.4-2.3M11.3 17.4c2 .9 4.2.7 5.9-.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-    <div>
+    <svg class="brand-mark" aria-hidden="true"><use href="#i-anatomy"/></svg>
+    <div class="brand-text">
       <h1>Head &amp; Neck Atlas</h1>
-      <p class="brand-sub">1,188 labeled structures</p>
+      <p class="brand-sub" id="mode-sub">1,188 labeled structures</p>
     </div>
   </div>
-  <nav class="tabs" role="tablist" aria-label="Atlas views">
-    <a role="tab" href="#dissection" data-view="dissection" class="tab">3D Dissection</a>
-    <a role="tab" href="#mri" data-view="mri" class="tab">MRI Sections</a>
-    <a role="tab" href="#skin" data-view="skin" class="tab">Skin &amp; Scalp</a>
-    <a role="tab" href="#teeth" data-view="teeth" class="tab">Teeth</a>
-    <a role="tab" href="#branches" data-view="branches" class="tab">Branches</a>
-  </nav>
+  <nav class="modes" id="modes-top" aria-label="Atlas modes"></nav>
+  <div class="search" id="searchbox">
+    <svg class="search-ico" aria-hidden="true"><use href="#i-search"/></svg>
+    <label for="search" class="sr-only">Find a structure</label>
+    <input id="search" type="search" placeholder="Find a structure" autocomplete="off" spellcheck="false">
+    <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+  </div>
+  <button type="button" class="icon-btn only-mobile" id="search-toggle" aria-label="Search structures"><svg><use href="#i-search"/></svg></button>
 </header>
 
-<main id="views">
-  <!-- 3D dissection -->
-  <section id="view-dissection" class="view view-3d" data-view="dissection" hidden>
-    <aside class="panel panel-left" id="p3-left">
-      <div class="panel-scroll">
-        <div class="search">
-          <label for="search3d" class="sr-only">Find a structure</label>
-          <input id="search3d" type="search" placeholder="Find a structure… e.g. facial artery" autocomplete="off" spellcheck="false">
-          <ul id="search3d-results" class="search-results" role="listbox" hidden></ul>
-        </div>
+<main class="app">
+  <aside class="panel panel-tools" id="panel-tools" aria-label="Controls">
+    <div class="sheet-head"><h2 id="tools-title">Controls</h2><button type="button" class="icon-btn" data-close aria-label="Close controls"><svg><use href="#i-close"/></svg></button></div>
+    <div class="panel-scroll">
+      <!-- ANATOMY -->
+      <div class="pane" data-pane="anatomy">
+        <div class="group"><h3 class="eyebrow">Dissection</h3><div class="chips" id="presets"></div></div>
+        <div class="group"><div class="group-head"><h3 class="eyebrow">Layers</h3><button class="link" id="layers-all" type="button">Show all</button></div><ul class="layers" id="layers"></ul></div>
         <div class="group">
-          <h2 class="eyebrow">Dissection presets</h2>
-          <div class="chips" id="presets"></div>
+          <h3 class="eyebrow">Section plane</h3>
+          <div class="seg" id="clip-axis"><button type="button" data-axis="none" class="on">Off</button><button type="button" data-axis="x">Sagittal</button><button type="button" data-axis="z">Coronal</button><button type="button" data-axis="y">Axial</button></div>
+          <div class="row"><label for="clip-pos" class="sr-only">Section position</label><input id="clip-pos" type="range" min="-1" max="1" step="0.001" value="0" disabled><button type="button" class="icon-btn small" id="clip-flip" title="Cut away the other side" disabled>⇄</button></div>
         </div>
-        <div class="group">
-          <div class="group-head"><h2 class="eyebrow">Layers</h2><button class="link" id="layers-all" type="button">Show all</button></div>
-          <ul class="layers" id="layers"></ul>
-        </div>
-        <div class="group">
-          <h2 class="eyebrow">Section plane</h2>
-          <div class="seg" id="clip-axis" role="radiogroup" aria-label="Section plane">
-            <button type="button" data-axis="none" class="on">Off</button>
-            <button type="button" data-axis="x">Sagittal</button>
-            <button type="button" data-axis="z">Coronal</button>
-            <button type="button" data-axis="y">Axial</button>
-          </div>
-          <div class="row">
-            <label for="clip-pos" class="sr-only">Section position</label>
-            <input id="clip-pos" type="range" min="-1" max="1" step="0.001" value="0" disabled>
-            <button type="button" class="icon-btn" id="clip-flip" title="Flip which side is cut away" disabled>⇄</button>
-          </div>
-        </div>
-        <div class="group">
-          <h2 class="eyebrow">Labels</h2>
-          <div class="row wrap">
-            <label class="switch"><input type="checkbox" id="labels-on" checked><span>Show leader labels</span></label>
-          </div>
-          <div class="row">
-            <label for="labels-scope" class="mini">Label</label>
-            <select id="labels-scope"></select>
-          </div>
-          <div class="row">
-            <label for="labels-density" class="mini">Density</label>
-            <input id="labels-density" type="range" min="6" max="60" step="1" value="26">
-          </div>
-        </div>
-        <div class="group">
-          <h2 class="eyebrow">Rendering</h2>
-          <label class="switch"><input type="checkbox" id="quality-ao" checked><span>Ambient occlusion</span></label>
-          <label class="switch"><input type="checkbox" id="quality-tex" checked><span>Tissue surface detail</span></label>
-        </div>
-        <p class="credit-panel">Geometry: BodyParts3D © DBCLS (CC BY-SA 2.1 JP) and Z-Anatomy (CC BY-SA 4.0).</p>
+        <div class="group"><div class="group-head"><h3 class="eyebrow">Hidden</h3><button class="link" id="unhide-all" type="button">Restore</button></div><p class="muted small" id="hidden-count">No structures hidden.</p></div>
       </div>
-    </aside>
-
-    <div class="stage" id="stage3d">
-      <canvas id="c3d" aria-label="3D model of the head and neck"></canvas>
-      <svg class="label-layer" id="labels3d" aria-hidden="true"></svg>
-      <div class="hover-tip" id="tip3d" hidden></div>
-      <div class="stage-tools">
-        <div class="views" role="group" aria-label="Camera views">
-          <button type="button" data-cam="front">Front</button>
-          <button type="button" data-cam="right">Right</button>
-          <button type="button" data-cam="left">Left</button>
-          <button type="button" data-cam="back">Back</button>
-          <button type="button" data-cam="top">Top</button>
-          <button type="button" data-cam="bottom">Base</button>
-        </div>
-      </div>
-      <div class="mobile-bar">
-        <button type="button" data-open="p3-left">Layers &amp; tools</button>
-        <button type="button" data-open="p3-right">Details</button>
-      </div>
-      <div class="loading" id="load3d"><div class="bar"><i></i></div><p>Loading 1,188 structures…</p></div>
-      <p class="credit">Geometry: BodyParts3D © DBCLS (CC BY-SA 2.1 JP) · Z-Anatomy (CC BY-SA 4.0)</p>
-    </div>
-
-    <aside class="panel panel-right" id="p3-right">
-      <div class="panel-scroll">
-        <div id="info3d" class="info">
-          <p class="eyebrow">Selected structure</p>
-          <h2 class="info-name">Nothing selected</h2>
-          <p class="muted">Click any structure in the model or a label to see its name, where it sits in the hierarchy, and a description. Double-click to zoom to it.</p>
-        </div>
-        <div class="group">
-          <div class="group-head"><h2 class="eyebrow">Hidden</h2><button class="link" id="unhide-all" type="button">Restore</button></div>
-          <p class="muted small" id="hidden-count">No structures hidden.</p>
-        </div>
-      </div>
-    </aside>
-  </section>
-
-  <!-- MRI sections -->
-  <section id="view-mri" class="view view-mri" data-view="mri" hidden>
-    <aside class="panel panel-left" id="pm-left">
-      <div class="panel-scroll">
-        <div class="group">
-          <h2 class="eyebrow">Plane</h2>
-          <div class="seg" id="mri-plane" role="radiogroup" aria-label="Imaging plane">
-            <button type="button" data-plane="sag" class="on">Sagittal</button>
-            <button type="button" data-plane="cor">Coronal</button>
-            <button type="button" data-plane="ax">Axial</button>
-          </div>
-        </div>
-        <div class="group">
-          <h2 class="eyebrow">Sequence</h2>
-          <div class="seg" id="mri-seq" role="radiogroup" aria-label="Sequence">
-            <button type="button" data-seq="t1" class="on">T1</button>
-            <button type="button" data-seq="t2">T2</button>
-            <button type="button" data-seq="flair">FLAIR</button>
-            <button type="button" data-seq="ct">CT</button>
-            <button type="button" data-seq="atlas">Atlas</button>
-          </div>
-          <p class="muted small" id="seq-note"></p>
-        </div>
-        <div class="group">
-          <h2 class="eyebrow">Slice</h2>
-          <div class="row">
-            <label for="mri-slice" class="sr-only">Slice position</label>
-            <input id="mri-slice" type="range" min="0" max="100" step="1" value="50">
-          </div>
-          <p class="readout" id="mri-pos">—</p>
-        </div>
-        <div class="group">
-          <h2 class="eyebrow">Window</h2>
+      <!-- MRI -->
+      <div class="pane" data-pane="mri" hidden>
+        <div class="group"><h3 class="eyebrow">Plane</h3><div class="seg" id="mri-plane"><button type="button" data-plane="sag" class="on">Sagittal</button><button type="button" data-plane="cor">Coronal</button><button type="button" data-plane="ax">Axial</button></div></div>
+        <div class="group"><h3 class="eyebrow">Slice</h3><input id="mri-slice" type="range" min="0" max="100" step="1" value="50" aria-label="Slice position"><p class="readout" id="mri-pos">—</p>
+          <div class="btns"><button type="button" class="btn" id="mri-face">Face the slice</button><button type="button" class="btn" id="mri-oblique">3D angle</button><button type="button" class="btn" id="mri-flip">Flip side</button></div></div>
+        <div class="group"><h3 class="eyebrow">Sequence</h3><div class="seg" id="mri-seq"><button type="button" data-seq="t1" class="on">T1</button><button type="button" data-seq="t2">T2</button><button type="button" data-seq="flair">FLAIR</button><button type="button" data-seq="ct">CT</button><button type="button" data-seq="atlas">Atlas</button></div><p class="muted small" id="seq-note"></p></div>
+        <div class="group"><h3 class="eyebrow">Window</h3>
           <div class="row"><label for="mri-level" class="mini">Level</label><input id="mri-level" type="range" min="0" max="1" step="0.01" value="0.5"></div>
-          <div class="row"><label for="mri-width" class="mini">Width</label><input id="mri-width" type="range" min="0.1" max="2" step="0.01" value="1"></div>
-          <p class="muted small">Tip: drag with the right mouse button on the image to window like a PACS viewer.</p>
-        </div>
-        <div class="group">
-          <h2 class="eyebrow">Labels</h2>
-          <label class="switch"><input type="checkbox" id="mri-labels" checked><span>Leader labels</span></label>
-          <label class="switch"><input type="checkbox" id="mri-outline"><span>Outline structures</span></label>
-          <div class="row"><label for="mri-scope" class="mini">Label</label><select id="mri-scope"></select></div>
-          <div class="row"><label for="mri-density" class="mini">Density</label><input id="mri-density" type="range" min="6" max="60" step="1" value="28"></div>
-        </div>
-        <div class="group">
-          <h2 class="eyebrow">Localizers</h2>
-          <div class="locs" id="mri-locs"></div>
-        </div>
-        <p class="credit-panel">Synthetic MRI computed from a 1 mm voxel label map of the 3D atlas (BodyParts3D / Z-Anatomy, CC BY-SA). Not patient data.</p>
+          <div class="row"><label for="mri-width" class="mini">Width</label><input id="mri-width" type="range" min="0.05" max="2" step="0.01" value="1"></div></div>
+        <div class="group"><h3 class="eyebrow">Around the slice</h3><div class="seg" id="mri-context"><button type="button" data-ctx="skin" class="on">Skin</button><button type="button" data-ctx="deep">Muscles</button><button type="button" data-ctx="skull">Skull</button><button type="button" data-ctx="none">None</button></div></div>
+        <div class="group"><h3 class="eyebrow">In this slice</h3><ul class="slice-list" id="slice-list"></ul></div>
       </div>
-    </aside>
-    <div class="stage stage-mri" id="stagemri">
-      <canvas id="cmri" aria-label="Synthetic MRI section"></canvas>
-      <svg class="label-layer" id="labelsmri" aria-hidden="true"></svg>
-      <div class="hover-tip" id="tipmri" hidden></div>
-      <div class="overlay-tl" id="mri-ovl-tl"></div>
-      <div class="overlay-br" id="mri-ovl-br"></div>
-      <div class="mobile-bar">
-        <button type="button" data-open="pm-left">Plane &amp; contrast</button>
-        <button type="button" data-open="pm-right">Structures</button>
+      <!-- LAYERS (skin & scalp specimens) -->
+      <div class="pane" data-pane="layers" hidden>
+        <div class="group"><h3 class="eyebrow">Specimen</h3><div class="seg" id="spec-pick"><button type="button" data-spec="skin" class="on">Skin</button><button type="button" data-spec="scalp">Scalp to brain</button></div></div>
+        <div class="group"><div class="row"><label for="spec-explode" class="mini">Explode</label><input id="spec-explode" type="range" min="0" max="1.2" step="0.01" value="0"></div>
+          <div class="row"><label for="spec-opacity" class="mini">Tissue</label><input id="spec-opacity" type="range" min="0.15" max="1" step="0.01" value="1"></div>
+          <p class="muted small">Lower the tissue slider to see follicles, glands, vessels and nerves inside the block.</p></div>
+        <div class="group"><h3 class="eyebrow">Parts</h3><ul class="slice-list" id="spec-parts"></ul></div>
       </div>
-      <div class="loading" id="loadmri"><div class="bar"><i></i></div><p>Loading labeled volume…</p></div>
-      <p class="credit">Synthetic MRI computed from a 1 mm voxel label map of the 3D atlas. Not patient data.</p>
+      <!-- TEETH -->
+      <div class="pane" data-pane="teeth" hidden>
+        <div class="group"><h3 class="eyebrow">View</h3><div class="seg" id="teeth-view"><button type="button" data-tv="arch" class="on">Dentition</button><button type="button" data-tv="molar">Molar cut-away</button></div></div>
+        <div class="group" id="teeth-numbering"><h3 class="eyebrow">Numbering</h3><div class="seg" id="teeth-num"><button type="button" data-num="uni" class="on">Universal</button><button type="button" data-num="fdi">FDI</button><button type="button" data-num="palmer">Palmer</button></div></div>
+        <div class="group"><h3 class="eyebrow" id="teeth-list-title">Teeth</h3><ul class="slice-list" id="teeth-list"></ul></div>
+      </div>
+      <!-- BRANCHES -->
+      <div class="pane" data-pane="branches" hidden>
+        <div class="group"><div class="chips" id="tree-tabs"><button type="button" class="chip on" data-tree="arteries">Arteries</button><button type="button" class="chip" data-tree="nerves">Nerves</button><button type="button" class="chip" data-tree="veins">Veins</button><button type="button" class="link" id="tree-expand">Expand all</button></div></div>
+        <div class="tree" id="tree"></div>
+      </div>
+      <!-- shared display controls -->
+      <div class="group display">
+        <h3 class="eyebrow">Display</h3>
+        <label class="switch"><input type="checkbox" id="labels-on" checked><span>Leader labels</span></label>
+        <div class="row" id="scope-row"><label for="labels-scope" class="mini">Label</label><select id="labels-scope"></select></div>
+        <div class="row"><label for="labels-density" class="mini">Density</label><input id="labels-density" type="range" min="6" max="60" step="1" value="26"></div>
+        <div class="row"><span class="mini">Colors</span><div class="seg grow" id="colour-mode"><button type="button" data-cm="natural" class="on">Natural</button><button type="button" data-cm="atlas">Atlas</button></div></div>
+        <label class="switch"><input type="checkbox" id="q-shadows"><span>Soft shadows</span></label>
+        <label class="switch"><input type="checkbox" id="q-ao"><span>Ambient occlusion</span></label>
+        <label class="switch"><input type="checkbox" id="q-detail" checked><span>Tissue surface detail</span></label>
+        <div class="views" role="group" aria-label="Camera views"><button type="button" data-cam="front">Front</button><button type="button" data-cam="right">Right</button><button type="button" data-cam="left">Left</button><button type="button" data-cam="back">Back</button><button type="button" data-cam="top">Top</button><button type="button" data-cam="bottom">Base</button></div>
+        <p class="credit-panel">Geometry: BodyParts3D © DBCLS (CC BY-SA 2.1 JP) and Z-Anatomy (CC BY-SA 4.0). MRI is synthetic, computed from the model.</p>
+      </div>
     </div>
-    <aside class="panel panel-right" id="pm-right">
-      <div class="panel-scroll">
-        <div id="infomri" class="info">
-          <p class="eyebrow">Under cursor</p>
-          <h2 class="info-name">—</h2>
-          <p class="muted">Hover the image to identify any pixel. Click to pin a structure; it stays outlined as you scroll through slices.</p>
-        </div>
-        <div class="group">
-          <h2 class="eyebrow">In this slice</h2>
-          <ul class="slice-list" id="slice-list"></ul>
-        </div>
-      </div>
-    </aside>
-  </section>
+  </aside>
 
-  <!-- Skin & scalp -->
-  <section id="view-skin" class="view view-plates" data-view="skin" hidden>
-    <div class="plates" id="skin-plates"></div>
-  </section>
+  <div class="stage" id="stage">
+    <canvas id="c3d" aria-label="3D anatomy view"></canvas>
+    <svg class="label-layer" id="labels" aria-hidden="true"></svg>
+    <div class="hover-tip" id="tip" hidden></div>
+    <button type="button" class="fab only-mobile" id="open-tools"><svg><use href="#i-sliders"/></svg><span id="fab-label">Controls</span></button>
+    <div class="hud" id="hud" hidden></div>
+    <div class="peek only-mobile" id="peek" hidden></div>
+    <div class="loading" id="loading"><div class="bar"><i></i></div><p>Loading 1,188 structures…</p></div>
+    <p class="credit only-desktop">BodyParts3D © DBCLS · Z-Anatomy · CC BY-SA</p>
+  </div>
 
-  <!-- Teeth -->
-  <section id="view-teeth" class="view view-plates" data-view="teeth" hidden>
-    <div class="plates" id="teeth-plates"></div>
-  </section>
-
-  <!-- Branches -->
-  <section id="view-branches" class="view view-plates" data-view="branches" hidden>
-    <div class="plates" id="branch-plates"></div>
-  </section>
+  <aside class="panel panel-info" id="panel-info" aria-label="Details">
+    <div class="sheet-head"><h2>Details</h2><button type="button" class="icon-btn" data-close aria-label="Close details"><svg><use href="#i-close"/></svg></button></div>
+    <div class="panel-scroll"><div id="info" class="info"></div></div>
+  </aside>
 </main>
+
+<nav class="tabbar" id="modes-bottom" aria-label="Atlas modes"></nav>
 <div class="scrim" id="scrim" hidden></div>
 <!--/APP-->
 <script type="module" src="assets/js/main.js"></script>

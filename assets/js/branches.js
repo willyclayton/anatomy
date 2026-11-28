@@ -1,6 +1,5 @@
 // Branching hierarchies of head & neck arteries, nerves and veins.
 // Nodes whose name exists in the 3D model get a "3D" badge and open there.
-import { loadMeta, descriptionHTML } from './data.js';
 
 // node: [name, note?, children?]  (a leading '~' in the name means "same as name" for 3D lookup is disabled)
 const A = (n, d, c) => ({ n, d, c });
@@ -179,61 +178,34 @@ const VEINS = A('Venous drainage of the head and neck', 'Brain → dural sinuses
   A('Subclavian vein', 'Joins the internal jugular to form the brachiocephalic vein.', [A('Right subclavian vein'), A('Left subclavian vein')]),
 ]);
 
-const TREES = {
-  arteries: { title: 'Arteries', root: ARTERIES, color: '#d8352d', preset: 'arteries' },
-  nerves: { title: 'Nerves', root: NERVES, color: '#e9c64a', preset: 'nerves' },
-  veins: { title: 'Veins & sinuses', root: VEINS, color: '#3f66cc', preset: 'vessels' },
+export const TREES = {
+  arteries: { title: 'Arteries', root: ARTERIES, color: '#c4302a', layers: { arteries: 1, bones: .1, teeth: .35 } },
+  nerves: { title: 'Nerves', root: NERVES, color: '#e2cf8f', layers: { nerves: 1, brain: .3, spinalcord: 1, bones: .1, eye: .6 } },
+  veins: { title: 'Veins', root: VEINS, color: '#5a54a8', layers: { veins: 1, bones: .1, teeth: .35 } },
 };
+export function descendants(node) { const out = [node.n]; (node.c || []).forEach(c => out.push(...descendants(c))); return out; }
 
-export function initBranches(root, goto3D) {
-  root.textContent = '';
-  const head = document.createElement('div'); head.className = 'plate-head';
-  head.innerHTML = `<h2>Branches</h2><p>Every named branch from the aortic arch to the cortical arteries, the twelve cranial nerves with their divisions, and the venous drainage. Items marked <span class="has3d" style="font:500 10px var(--font-mono);color:var(--accent);border:1px solid currentColor;border-radius:3px;padding:0 3px">3D</span> exist in the model and open there.</p>`;
-  const tabs = document.createElement('div'); tabs.className = 'tree-tabs';
-  tabs.innerHTML = Object.entries(TREES).map(([k, t], i) => `<button type="button" class="chip${i === 0 ? ' on' : ''}" data-tree="${k}">${t.title}</button>`).join('') + `<button type="button" class="btn" data-expand style="margin-left:auto">Expand all</button>`;
-  const wrap = document.createElement('div'); wrap.className = 'trees';
-  const treeEl = document.createElement('div'); treeEl.className = 'tree';
-  const detail = document.createElement('div'); detail.className = 'tree-detail';
-  wrap.append(treeEl, detail);
-  root.append(head, tabs, wrap);
-  let meta = null, names = new Map(), current = 'arteries', selBtn = null;
-  const has3d = (n) => names.has(n.toLowerCase());
-  const render = () => {
-    const T = TREES[current];
-    const build = (node, depth) => {
-      const li = document.createElement('li');
-      if (node.c && depth >= 2) li.classList.add('collapsed');
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'node';
-      b.innerHTML = `<span class="tw">${node.c ? (li.classList.contains('collapsed') ? '+' : '−') : ''}</span><i style="background:${T.color}"></i><span>${node.n}</span>${has3d(node.n) ? '<span class="has3d">3D</span>' : ''}${node.c ? `<span class="mnemonic">${node.c.length}</span>` : ''}`;
-      b.addEventListener('click', (e) => {
-        if (node.c && (e.target.classList.contains('tw') || selBtn === b)) { li.classList.toggle('collapsed'); b.querySelector('.tw').textContent = li.classList.contains('collapsed') ? '+' : '−'; }
-        if (selBtn) selBtn.classList.remove('on'); selBtn = b; b.classList.add('on');
-        showDetail(node, T);
-      });
-      li.append(b);
-      if (node.c) { const ul = document.createElement('ul'); node.c.forEach(ch => ul.append(build(ch, depth + 1))); li.append(ul); }
-      return li;
-    };
-    treeEl.textContent = '';
-    const ul = document.createElement('ul'); ul.append(build(T.root, 0)); treeEl.append(ul);
-    showDetail(T.root, T);
+// Collapsible tree in a container; onPick(node) when a node is chosen
+export function renderTree(el, key, { has3d, onPick }) {
+  const T = TREES[key];
+  let sel = null;
+  const build = (node, depth) => {
+    const li = document.createElement('li');
+    if (node.c && depth >= 2) li.classList.add('collapsed');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'node';
+    b.innerHTML = `<span class="tw">${node.c ? (li.classList.contains('collapsed') ? '+' : '−') : ''}</span><i style="background:${T.color}"></i><span class="nm">${node.n}</span>${has3d(node) ? '<span class="has3d">3D</span>' : ''}`;
+    b.addEventListener('click', (e) => {
+      if (node.c && (e.target.classList.contains('tw') || sel === b)) { li.classList.toggle('collapsed'); b.querySelector('.tw').textContent = li.classList.contains('collapsed') ? '+' : '−'; }
+      if (sel) sel.classList.remove('on'); sel = b; b.classList.add('on');
+      onPick(node);
+    });
+    li.append(b);
+    if (node.c) { const ul = document.createElement('ul'); node.c.forEach(ch => ul.append(build(ch, depth + 1))); li.append(ul); }
+    return li;
   };
-  const showDetail = (node, T) => {
-    const wiki = meta && meta.desc[node.n.toLowerCase()];
-    const kids = node.c ? node.c.map(c => c.n) : [];
-    detail.innerHTML = `<p class="eyebrow">${T.title}</p><h3>${node.n}</h3>
-      ${node.d ? `<p>${node.d}</p>` : ''}
-      ${kids.length ? `<p class="muted small">${kids.length} branch${kids.length > 1 ? 'es' : ''}: ${kids.join(', ')}.</p>` : ''}
-      ${has3d(node.n) ? `<div class="btns"><button type="button" class="btn primary" data-open3d>Show in 3D</button></div>` : '<p class="muted small">Not modelled in the 3D dataset.</p>'}
-      ${wiki ? `<div class="desc">${descriptionHTML(wiki.split('\n').slice(0, 5).join('\n'))}</div><p class="desc-src">Text adapted from Wikipedia via Z-Anatomy (CC BY-SA).</p>` : ''}`;
-    detail.querySelector('[data-open3d]')?.addEventListener('click', () => goto3D({ preset: T.preset, names: [node.n] }));
+  el.textContent = '';
+  const ul = document.createElement('ul'); ul.append(build(T.root, 0)); el.append(ul);
+  return {
+    expandAll() { el.querySelectorAll('li.collapsed').forEach(li => { li.classList.remove('collapsed'); const tw = li.querySelector(':scope > .node .tw'); if (tw) tw.textContent = '−'; }); },
   };
-  tabs.addEventListener('click', e => {
-    const b = e.target.closest('[data-tree]');
-    if (b) { current = b.dataset.tree; tabs.querySelectorAll('[data-tree]').forEach(x => x.classList.toggle('on', x === b)); render(); }
-    if (e.target.closest('[data-expand]')) treeEl.querySelectorAll('li.collapsed').forEach(li => { li.classList.remove('collapsed'); const tw = li.querySelector(':scope > .node .tw'); if (tw) tw.textContent = '−'; });
-  });
-  loadMeta().then(m => { meta = m; for (const s of m.list) names.set(s.name.toLowerCase(), s.id); render(); }).catch(() => render());
-  render();
-  return {};
 }

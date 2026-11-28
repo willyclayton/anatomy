@@ -11,7 +11,7 @@ const title = pick(/<title>[\s\S]*?<\/title>/);
 const fonts = pick(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/);
 const importmap = pick(/<script type="importmap">[\s\S]*?<\/script>/);
 const app = html.slice(html.indexOf('<!--APP-->') + 10, html.indexOf('<!--/APP-->'));
-const order = ['data', 'labels', 'atlas3d', 'mri', 'plates', 'branches', 'main'];
+const order = ['data', 'labels', 'textures', 'engine', 'teeth', 'branches', 'sections', 'specimens', 'main'];
 const ext = new Set();
 let body = '';
 for (const name of order) {
@@ -19,6 +19,7 @@ for (const name of order) {
   const exports = [];
   src = src.replace(/^import\s+[^;]*?\s+from\s+'(three[^']*)';\s*$/mg, (m) => { ext.add(m.trim()); return ''; });
   src = src.replace(/^import\s+\{([^}]*)\}\s+from\s+'\.\/(\w+)\.js';\s*$/mg, (m, names, mod) => `const {${names}} = __${mod};`);
+  src = src.replace(/^import\s+\*\s+as\s+(\w+)\s+from\s+'\.\/(\w+)\.js';\s*$/mg, (m, ns, mod) => `const ${ns} = __${mod};`);
   src = src.replace(/^export\s+(async\s+function|function|class|const|let)\s+(\w+)/mg, (m, kw, id) => { exports.push(id); return `${kw} ${id}`; });
   src = src.replace(/await import\('\.\/(\w+)\.js'\)/g, (m, mod) => `__${mod}`);
   if (/^\s*(import|export)\s/m.test(src)) throw new Error('unbundled import/export left in ' + name);

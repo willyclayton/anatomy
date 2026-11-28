@@ -1,14 +1,16 @@
 # Head & Neck Atlas
 
-An interactive, fully labeled atlas of human head and neck anatomy that runs in the browser.
+An interactive, fully labeled 3D atlas of human head and neck anatomy that runs in the browser. Everything happens in one 3D view with five modes:
 
-| View | What it shows |
+| Mode | What it shows |
 | --- | --- |
-| **3D Dissection** | 1,188 named structures built from real human-derived 3D anatomy: skin regions, muscles, fasciae, 176 arterial segments and branches, veins and dural sinuses, cranial and cervical nerves, glands, lymph nodes, pharynx and airway, eye and ear, skull and cervical spine, all 28 modelled teeth, cartilages, joints, meninges, brain (252 parts: gyri, sulci, deep nuclei, ventricles) and spinal cord. Tissue shaders (fibre-oriented muscle and tendon, bone porosity, skin pores, glossy vessels), ambient occlusion, layer opacity, dissection presets, a section plane with filled cut surfaces, search, and atlas-style leader labels computed from what is actually visible on screen. |
-| **MRI Sections** | Sagittal, coronal and axial sections through a 1 mm labeled voxel volume of the same model, rendered as synthetic T1, T2, FLAIR or CT (or a colored segmentation). Every pixel is identifiable; labels, outlines, window/level, localizers and a per-slice structure list work like a radiology teaching atlas. |
-| **Skin & Scalp** | Painted histology-style sections: skin from stratum corneum to deep fascia with appendages, plexuses and receptors, and the scalp (S·C·A·L·P) through skull, meninges and cortex. Numbered labels with descriptions and clinical notes. |
-| **Teeth** | Permanent and primary dental charts (Universal, FDI and Palmer numbering) with eruption ages, roots, cusps, nerve and blood supply for every tooth, plus a labeled section through a lower first molar. |
-| **Branches** | Expandable trees of every named arterial branch (aortic arch to cortical MCA branches), the twelve cranial nerves with their divisions plus the cervical and brachial plexuses, and the venous drainage. Branches that exist in the 3D model open there. |
+| **Anatomy** | 1,188 named structures built from real human-derived 3D anatomy: skin regions, muscles, fasciae, 176 arterial segments and branches, veins and dural sinuses, cranial and cervical nerves, glands, lymph nodes, pharynx and airway, eye and ear, skull and cervical spine, all 28 modelled teeth, cartilages, joints, meninges, brain (252 parts: gyri, sulci, deep nuclei, ventricles) and spinal cord. Natural dissection-room colors (or atlas colors), wet tissue shaders with fibre-oriented muscle and tendon, rim translucency for skin and soft tissue, soft shadows, ambient occlusion, layer opacity, dissection presets, a section plane with filled cut surfaces, search, and leader labels computed from what is actually visible. |
+| **MRI** | A synthetic T1, T2, FLAIR, CT or color-atlas slice from a 1 mm labeled voxel volume, placed on a cutting plane through the 3D head so the scan sits on the cut face. Sagittal, coronal or axial, window/level, every pixel identifiable, structures labeled on the slice, and a list of everything in the current slice. |
+| **Layers** | Procedural 3D tissue blocks: skin (four epidermal strata, papillary and reticular dermis, fat, fascia, muscle, follicles, glands, plexuses, receptors) and scalp to brain (S·C·A·L·P, skull tables and diploë, meninges, sinus, falx, granulations, bridging and emissary veins, cortex). Stepped layers, histology-textured cut faces, an Explode slider and a Tissue transparency slider. |
+| **Teeth** | The 3D dentition with Universal, FDI or Palmer numbers on every tooth, plus eruption age, roots, cusps and nerve and blood supply; and a 3D cut-away of a lower first molar with enamel, dentin, pulp, cementum, periodontal ligament, lamina dura, alveolar bone, gingiva and the inferior alveolar bundle. |
+| **Branches** | Expandable trees of every named arterial branch (aortic arch to cortical branches), the twelve cranial nerves with their divisions plus the cervical and brachial plexuses, and the venous drainage. Picking a branch highlights it and everything downstream in 3D. |
+
+On phones the modes sit in a bottom tab bar, controls and details open as slide-up sheets, and the layout uses dynamic viewport units so browser toolbars never cover the controls.
 
 ## Run it
 
@@ -55,7 +57,7 @@ How the volume is made: closed meshes are filled by a three-axis ray-parity vote
 
 - The 3D geometry is a single adult male model. It has no third molars, and a few small arteries (superior thyroid, lingual, posterior auricular) are not modelled; they still appear in the Branches trees.
 - The MRI view is synthetic. Signal values are typical relative intensities per tissue class, with simulated partial-volume blur, coil bias field and Rician noise. It is for learning sectional anatomy, not patient care.
-- Skin, scalp and tooth plates are schematic illustrations drawn to textbook proportions, not measurements.
+- The skin, scalp and molar blocks are procedural teaching models drawn to textbook proportions with exaggerated thin layers, not measurements.
 
 ## Credits and licences
 
